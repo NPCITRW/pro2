@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101e38">
+<title>دعوت زمستونی برای سارا ❄</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root{
+  --text:#f5fbff;
+  --muted:#d5e8f5;
+  --ice:#b9edff;
+  --line:rgba(220,244,255,.25);
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  width:100%;
+  min-height:100%;
+}
+
+body{
+  font-family:Vazirmatn,Tahoma,sans-serif;
+  color:var(--text);
+  background:#101e38;
+  -webkit-tap-highlight-color:transparent;
+}
+
+button{
+  font:inherit;
+  color:inherit;
+  border:0;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+
+.stage{
+  min-height:100svh;
+  width:100%;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  padding:15px;
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(107,220,255,.30),transparent 43%),
+    radial-gradient(ellipse at 88% 85%,rgba(160,150,255,.24),transparent 45%),
+    radial-gradient(ellipse at 52% 48%,rgba(70,174,235,.16),transparent 60%),
+    linear-gradient(145deg,#0b1c34 0%,#183f61 48%,#292b59 100%);
+}
+
+.aurora{
+  position:absolute;
+  inset:-35%;
+  z-index:-2;
+  pointer-events:none;
+  filter:blur(100px);
+  opacity:.48;
+  background:
+    radial-gradient(ellipse at 35% 40%,rgba(92,220,255,.38),transparent 45%),
+    radial-gradient(ellipse at 70% 65%,rgba(163,157,255,.31),transparent 45%);
+  animation:aurora 35s ease-in-out infinite alternate;
+}
+
+.moon{
+  position:absolute;
+  z-index:-2;
+  width:min(85vw,680px);
+  aspect-ratio:1;
+  border-radius:50%;
+  top:-43%;
+  left:-26%;
+  background:radial-gradient(circle at 45% 45%,
+    rgba(235,251,255,.13),
+    rgba(130,218,255,.045) 38%,transparent 68%);
+  border:1px solid rgba(218,246,255,.10);
+}
+
+.stars{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.star{
+  position:absolute;
+  color:#e8f8ff;
+  opacity:.48;
+  animation:twinkle 4s ease-in-out infinite;
+}
+
+.star:nth-child(1){top:12%;left:13%;font-size:17px}
+.star:nth-child(2){top:22%;right:10%;font-size:12px;animation-delay:1s}
+.star:nth-child(3){bottom:13%;left:16%;font-size:14px;animation-delay:1.6s}
+.star:nth-child(4){bottom:21%;right:12%;font-size:18px;animation-delay:.6s}
+.star:nth-child(5){top:48%;left:7%;font-size:10px;animation-delay:2s}
+
+/* برف پس زمینه */
+
+#skySnow{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.sky-flake{
+  position:absolute;
+  top:-20px;
+  width:var(--size);
+  height:var(--size);
+  border-radius:50%;
+  background:rgba(255,255,255,.98);
+  box-shadow:
+    0 0 5px rgba(255,255,255,.85),
+    0 0 10px rgba(205,240,255,.48);
+  opacity:0;
+  animation:skyFall linear forwards;
+  will-change:transform,opacity;
+}
+
+@keyframes skyFall{
+  0%{
+    transform:translate3d(0,-20px,0);
+    opacity:0;
+  }
+  12%{opacity:var(--opacity)}
+  85%{opacity:var(--opacity)}
+  100%{
+    transform:translate3d(var(--drift),var(--fall-distance),0);
+    opacity:var(--opacity);
+  }
+}
+
+.sky-flake.settled{
+  animation:none;
+  opacity:.95;
+}
+
+.sky-flake.melting{
+  animation:meltSkySnow 3s ease forwards;
+}
+
+@keyframes meltSkySnow{
+  to{
+    transform:translate3d(var(--drift),7px,0) scale(.25);
+    opacity:0;
+    filter:blur(2px);
+  }
+}
+
+/* کارت اصلی */
+
+.card{
+  z-index:1;
+  width:min(100%,470px);
+  max-height:calc(100svh - 28px);
+  overflow:hidden;
+  position:relative;
+  isolation:isolate;
+  border-radius:30px;
+  padding:clamp(22px,5vw,34px);
+  text-align:center;
+  background:
+    linear-gradient(145deg,
+      rgba(220,247,255,.19),
+      rgba(165,218,245,.105) 48%,
+      rgba(174,172,246,.16));
+  border:1px solid rgba(226,246,255,.38);
+  box-shadow:
+    0 25px 75px rgba(0,0,0,.32),
+    0 0 35px rgba(105,208,255,.14),
+    inset 0 1px 0 rgba(255,255,255,.26);
+  backdrop-filter:blur(24px) saturate(150%);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);
+  animation:appear .9s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.card:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  z-index:0;
+  background:linear-gradient(125deg,
+    rgba(255,255,255,.10),transparent 30%,
+    transparent 72%,rgba(168,222,255,.09));
+}
+
+/* محتوای کارت */
+
+.head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:#d5efff;
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin-bottom:clamp(17px,3vh,26px);
+  position:relative;
+  z-index:3;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.seal{
+  width:29px;
+  height:29px;
+  border:1px solid rgba(207,239,255,.48);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#e0f6ff;
+  font-family:Georgia,serif;
+  font-size:16px;
+  box-shadow:0 0 14px rgba(115,210,255,.10);
+}
+
+.screen{
+  position:relative;
+  z-index:3;
+  animation:fade .55s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.hidden{display:none!important}
+
+.rose{
+  font-size:43px;
+  line-height:1.4;
+  display:block;
+  margin:0 auto 10px;
+  filter:drop-shadow(0 4px 10px rgba(133,221,255,.28));
+  animation:float 4s ease-in-out infinite;
+}
+
+.kicker{
+  font-size:10px;
+  color:#aeeaff;
+  letter-spacing:2px;
+  margin:0 0 10px;
+}
+
+h1{
+  font-size:clamp(29px,8vw,43px);
+  line-height:1.65;
+  margin:0;
+  font-weight:800;
+  letter-spacing:-1px;
+}
+
+.name{
+  color:#bcecff;
+  text-shadow:0 2px 18px rgba(126,215,255,.28);
+}
+
+.intro{
+  font-size:13px;
+  line-height:2.25;
+  color:var(--muted);
+  max-width:340px;
+  margin:13px auto 24px;
+  font-weight:400;
+}
+
+/* دکمه ها */
+
+.buttons{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  position:relative;
+  min-height:54px;
+}
+
+.glass-btn{
+  min-width:122px;
+  padding:13px 20px;
+  border-radius:16px;
+  border:1px solid rgba(211,239,255,.30);
+  background:linear-gradient(145deg,
+    rgba(224,246,255,.15),
+    rgba(143,190,224,.075));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    0 8px 22px rgba(0,0,0,.15);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  transition:transform .28s ease,background .28s,border-color .28s;
+  user-select:none;
+  font-size:13px;
+  font-weight:600;
+  position:relative;
+  overflow:hidden;
+}
+
+.glass-btn:hover{
+  border-color:rgba(205,239,255,.58);
+  background:rgba(220,243,255,.22);
+}
+
+.glass-btn:active{transform:scale(.96)}
+
+.glass-btn.primary{
+  background:linear-gradient(135deg,
+    rgba(120,215,255,.34),
+    rgba(139,160,235,.23));
+  border-color:rgba(190,232,255,.50);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.25),
+    0 8px 25px rgba(84,180,225,.17);
+}
+
+.glass-btn.primary:hover{
+  background:linear-gradient(135deg,
+    rgba(151,229,255,.44),
+    rgba(157,181,245,.30));
+}
+
+.foot{
+  font-size:10px;
+  color:rgba(210,234,248,.72);
+  margin-top:23px;
+  letter-spacing:.2px;
+}
+
+/* سوال ها */
+
+.progress-line{
+  height:5px;
+  background:rgba(255,255,255,.12);
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:18px;
+}
+
+.progress{
+  height:100%;
+  width:0;
+  border-radius:20px;
+  background:linear-gradient(90deg,#7bd9ff,#d6f7ff);
+  box-shadow:0 0 9px rgba(151,224,255,.48);
+  transition:width .5s ease;
+}
+
+.count{
+  font-size:11px;
+  color:#bceaff;
+  margin-bottom:12px;
+  letter-spacing:.4px;
+}
+
+.q-heart{
+  font-size:31px;
+  color:#c8efff;
+  margin-bottom:4px;
+  display:block;
+}
+
+.question{
+  font-size:clamp(19px,5.3vw,25px);
+  font-weight:650;
+  line-height:2;
+  min-height:105px;
+  display:grid;
+  place-items:center;
+  margin:0 auto 15px;
+  max-width:360px;
+  color:#f1faff;
+}
+
+.answer-hint{
+  font-size:10px;
+  color:rgba(199,231,247,.76);
+  margin-top:15px;
+  min-height:19px;
+}
+
+#noBtn{position:relative}
+
+#toast{
+  font-size:10px;
+  color:#e1f5ff;
+  position:absolute;
+  bottom:13px;
+  left:50%;
+  transform:translateX(-50%);
+  opacity:0;
+  pointer-events:none;
+  white-space:nowrap;
+  transition:opacity .25s ease;
+}
+
+#toast.show{opacity:1}
+
+/* صفحه نهایی */
+
+.final-title{
+  font-size:clamp(26px,7vw,37px);
+  line-height:1.7;
+  margin:0;
+  font-weight:800;
+}
+
+.final-copy{
+  font-size:13px;
+  color:#d9edfb;
+  line-height:2.3;
+  margin:14px auto 21px;
+  max-width:340px;
+}
+
+.copy-status{
+  min-height:20px;
+  font-size:11px;
+  color:#d7f3ff;
+  margin-top:13px;
+}
+
+/* افکت ها */
+
+.confetti{
+  position:fixed;
+  z-index:10;
+  top:-20px;
+  pointer-events:none;
+  animation:fall linear forwards;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(25px) scale(.97);filter:blur(3px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-7px) rotate(3deg)}
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:.25;transform:scale(.85)}
+  50%{opacity:.7;transform:scale(1.15)}
+}
+
+@keyframes aurora{
+  from{transform:translate(-3%,-2%) rotate(-8deg) scale(1)}
+  to{transform:translate(4%,3%) rotate(10deg) scale(1.08)}
+}
+
+@keyframes fall{
+  to{transform:translate3d(var(--dx),110vh,0) rotate(360deg);opacity:0}
+}
+
+/* موبایل */
+
+@media(max-height:700px){
+  .card{padding:17px 20px}
+  .head{margin-bottom:12px}
+  .rose{font-size:35px;margin-bottom:5px}
+  .intro{margin:8px auto 14px}
+  .foot{margin-top:13px}
+  .question{min-height:82px;margin-bottom:8px}
+  .final-copy{margin:8px auto 13px}
+}
+
+@media(max-width:370px){
+  .card{padding:19px 16px;border-radius:26px}
+  .glass-btn{min-width:112px;padding:12px 14px}
+  .question{font-size:19px}
+  .head{font-size:9px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+
+/* امضای ظریف برند veloura */
+.veloura-signature{
+  position:absolute;
+  left:50%;
+  bottom:max(9px, env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  z-index:6;
+  color:rgba(220,242,255,.52);
+  font-family:Georgia,serif;
+  font-size:9px;
+  font-weight:400;
+  letter-spacing:2.2px;
+  line-height:1;
+  user-select:none;
+  pointer-events:none;
+  text-transform:lowercase;
+}
+
+</style>
+</head>
+
+<body>
+<main class="stage">
+  <div class="aurora"></div>
+  <div class="moon"></div>
+
+  <div class="stars">
+    <i class="star">✧</i>
+    <i class="star">·</i>
+    <i class="star">✧</i>
+    <i class="star">·</i>
+    <i class="star">✦</i>
+  </div>
+
+  <div id="skySnow" aria-hidden="true"></div>
+
+  <section class="card">
+    <header class="head">
+      <div class="brand">
+        <span class="seal">♡</span>
+        <span>A NOTE FROM THE HEART</span>
+      </div>
+      <span>FOR SARA · 01</span>
+    </header>
+
+    <div id="intro" class="screen">
+      <span class="rose">❄️</span>
+      <p class="kicker">A FROZEN LITTLE INVITATION</p>
+
+      <h1>سارا جان،<br><span class="name">یه قرار برفی؟</span></h1>
+
+      <p class="intro">
+        بیرون برف بباره و ما توی یه کافه‌ی گرم بشینیم،<br>
+        یه نوشیدنی گرم بخوریم و از هرچی دلمون می‌خواد حرف بزنیم.<br>
+        یه دعوت زمستونی مخصوص تو… ❄
+      </p>
+
+      <div class="buttons">
+        <button class="glass-btn primary" id="startBtn">سؤال‌ها رو شروع کنیم؟</button>
+        <button class="glass-btn" id="laterBtn">بعداً، با حوصله ♡</button>
+      </div>
+
+      <div class="foot">بیرون سرد، توی کافه گرم و دنج ☕</div>
+    </div>
+
+    <div id="quiz" class="screen hidden">
+      <div class="progress-line">
+        <div class="progress" id="progress"></div>
+      </div>
+
+      <div class="count" id="count">سؤال ۱ از ۱۵</div>
+      <span class="q-heart">♡</span>
+      <h2 class="question" id="question"></h2>
+
+      <div class="buttons" id="answerButtons">
+        <button class="glass-btn primary" id="yesBtn">آره ♡</button>
+        <button class="glass-btn" id="noBtn" type="button" aria-label="دکمه نه فراری است" tabindex="-1">نه 🙈</button>
+      </div>
+
+      <div class="answer-hint">یه جواب کوچولو بده تا بریم سؤال بعدی ❄</div>
+      <div id="toast">اِ… این یکی جاخالی داد! 🙈</div>
+    </div>
+
+    <div id="final" class="screen hidden">
+      <span class="rose">💌</span>
+      <p class="kicker">THE LITTLE INVITATION</p>
+
+      <h2 class="final-title">سارا، یه عصر برفی با من؟</h2>
+
+      <p class="final-copy">
+        تصور کن پشت پنجره برف می‌باره،<br>
+        ما توی یه کافه‌ی گرم نشستیم و حرف می‌زنیم…<br>
+        اگه دوست داشتی، این قرار زمستونی رو واقعی کنیم. ❄
+      </p>
+
+      <div class="buttons">
+        <button class="glass-btn primary" id="copyBtn">کپی جواب مثبت سارا ❄</button>
+        <button class="glass-btn" id="againBtn">مرور سؤال‌ها</button>
+      </div>
+
+      <div class="copy-status" id="copyStatus"></div>
+      <div class="foot">اگه واقعاً دوست داشتی، جواب مثبت رو کپی کن و برات بفرست ♡</div>
+    </div>
+  </section>
+  <div class="veloura-signature" aria-label="veloura">veloura</div>
+</main>
+
+<script>
+const questions=[
+  "سارا، وقتی یه پیام از من می‌بینی، گاهی لبخند می‌زنی؟",
+  "به نظرت قشنگ‌ترین بخش یه روز معمولی، حرف زدن با کسیه که دوستش داری؟",
+  "تا حالا شده وسط روز یه چیزی ببینی و دلت بخواد همون لحظه برام تعریفش کنی؟",
+  "دوست داری بعضی وقتا بی‌مقدمه بهت بگم چقدر بودنت برام ارزشمنده؟",
+  "وقتی حالت خوب نیست، دوست داری یکی بی‌قضاوت به حرفات گوش بده؟",
+  "فکر می‌کنی سکوت کنار آدم موردعلاقه هم می‌تونه قشنگ باشه؟",
+  "از اون قرارهایی خوشت میاد که زمان توش زود می‌گذره؟",
+  "اگه یه روز دلت گرفت، دوست داری با هم یه قدم کوتاه بزنیم؟",
+  "به نظرت خنده‌های دونفره از بهترین خاطره‌ها نمی‌شن؟",
+  "دوست داری گاهی یه آهنگ بفرستم که یاد تو افتادم؟",
+  "تا حالا شده دلت بخواد یه لحظه‌ی خوب رو متوقف کنی؟",
+  "فکر می‌کنی یه کافه‌ی دنج جای خوبی برای حرف‌های طولانیه؟",
+  "دوست داری از چیزای کوچیکی که خوشحالت می‌کنن بیشتر برام بگی؟",
+  "به نظرت قشنگه که دو نفر حواسشون به حال خوب هم باشه؟",
+  "سؤال آخر… دوست داری یه روز نزدیک، با هم بریم کافه؟"
+];
+
+let index=0;
+let answers=[];
+let dodgeCount=0;
+
+const $=id=>document.getElementById(id);
+
+function show(id){
+  ["intro","quiz","final"].forEach(s=>{
+    $(s).classList.toggle("hidden",s!==id);
+  });
+}
+
+function begin(){
+  index=0;
+  answers=[];
+  show("quiz");
+  render();
+}
+
+function render(){
+  $("question").textContent=questions[index];
+  $("count").textContent=`سؤال ${index+1} از ۱۵`;
+  $("progress").style.width=`${index/15*100}%`;
+
+  $("yesBtn").textContent=index===14?
+    "آره، با کمال میل ♡":"آره ♡";
+
+  $("noBtn").textContent=index===14?"نه، ممنون":"نه";
+
+  $("yesBtn").style.order=(index%2===0)?0:1;
+  $("noBtn").style.order=(index%2===0)?1:0;
+
+  $("noBtn").style.transform="translate(0,0)";
+  $("noBtn").style.position="relative";
+}
+
+function answer(value){
+  answers.push(value);
+  index++;
+  dodgeCount=0;
+
+  if(index>=questions.length){
+    $("progress").style.width="100%";
+    show("final");
+    celebrate();
+  }else{
+    render();
+  }
+}
+
+function dodge(ev){
+  if(ev){
+    ev.preventDefault();
+    ev.stopPropagation();
+  }
+
+  dodgeCount++;
+
+  const b=$("noBtn");
+  const wrap=$("answerButtons");
+  const w=wrap.getBoundingClientRect();
+  const r=b.getBoundingClientRect();
+
+  const maxX=Math.max(35,Math.min(105,(w.width-r.width)/2+48));
+  const dx=(Math.random()>.5?1:-1)*(35+Math.random()*maxX);
+  const dy=(Math.random()-.5)*54;
+
+  b.style.transform=`translate(${dx}px,${dy}px) rotate(${Math.random()>.5?8:-8}deg)`;
+
+  $("toast").textContent=dodgeCount%2?
+    "نههه! دکمه یخی فرار کرد! ❄":
+    "این دکمه از سرما لیزه! 🙈";
+
+  $("toast").classList.add("show");
+
+  clearTimeout(dodge.timer);
+  dodge.timer=setTimeout(()=>{
+    $("toast").classList.remove("show");
+  },1100);
+}
+
+/* برف پس‌زمینه؛ همان دانه‌ها روی لبه‌ی کارت می‌نشینند */
+
+function makeSkySnow(){
+  const layer=$("skySnow");
+  const stage=document.querySelector(".stage");
+  const card=document.querySelector(".card");
+  const maxFlakes=95;
+
+  function create(){
+    const stageRect=stage.getBoundingClientRect();
+    const cardRect=card.getBoundingClientRect();
+
+    const flake=document.createElement("span");
+    flake.className="sky-flake";
+
+    const size=2+Math.random()*3.2;
+    const duration=5.5+Math.random()*5.5;
+    const opacity=.58+Math.random()*.34;
+    const x=Math.random()*stageRect.width;
+    const drift=Math.random()*42-21;
+
+    const cardLeft=cardRect.left-stageRect.left;
+    const cardRight=cardRect.right-stageRect.left;
+    const hitsCard=x>=cardLeft+3 && x<=cardRight-3;
+    const landingY=cardRect.top-stageRect.top+Math.random()*5;
+    const fallDistance=hitsCard
+      ? landingY+20
+      : stageRect.height+35;
+
+    flake.style.left=x+"px";
+    flake.style.setProperty("--size",size+"px");
+    flake.style.setProperty("--opacity",opacity);
+    flake.style.setProperty("--drift",drift+"px");
+    flake.style.setProperty("--fall-distance",fallDistance+"px");
+    flake.style.animationDuration=duration+"s";
+
+    layer.appendChild(flake);
+
+    setTimeout(()=>{
+      if(!flake.isConnected) return;
+
+      if(hitsCard){
+        flake.style.animation="none";
+        flake.style.top=landingY+"px";
+        flake.style.transform=`translateX(${drift}px)`;
+        flake.classList.add("settled");
+
+        setTimeout(()=>{
+          if(!flake.isConnected) return;
+          flake.classList.add("melting");
+          setTimeout(()=>flake.remove(),3100);
+        },7000+Math.random()*5000);
+      }else{
+        flake.remove();
+      }
+    },duration*1000);
+
+    while(layer.children.length>maxFlakes){
+      layer.firstElementChild.remove();
+    }
+  }
+
+  for(let i=0;i<35;i++){
+    setTimeout(create,i*150);
+  }
+
+  setInterval(create,260);
+}
+
+function celebrate(){
+  const symbols=["❄","❅","✧","·"];
+
+  for(let i=0;i<32;i++){
+    const e=document.createElement("span");
+    e.className="confetti";
+    e.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    e.style.left=Math.random()*100+"vw";
+    e.style.color=["#c8efff","#dceeff","#ffffff"][i%3];
+    e.style.fontSize=12+Math.random()*17+"px";
+    e.style.setProperty("--dx",Math.random()*150-75+"px");
+    e.style.animationDuration=3+Math.random()*3+"s";
+
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),6500);
+  }
+}
+
+async function copyInvite(){
+  const message=
+    "قبوله! با کمال میل میام کافه ☕❄\n"+
+    "دلم می‌خواد یه عصر برفی کنار هم بشینیم، یه نوشیدنی گرم بخوریم و کلی حرف بزنیم. پس قرارمون؛ فقط روز و ساعتش رو با هم هماهنگ کنیم. ♡\n"+
+    "— سارا";
+
+  const status=$("copyStatus");
+
+  try{
+    await navigator.clipboard.writeText(message);
+    status.textContent="جواب مثبت آماده شد! سارا می‌تونه این متن رو کپی کنه و برات بفرسته ❄";
+  }catch(e){
+    const area=document.createElement("textarea");
+    area.value=message;
+    area.style.position="fixed";
+    area.style.opacity="0";
+    document.body.appendChild(area);
+    area.select();
+
+    const ok=document.execCommand("copy");
+    area.remove();
+
+    status.textContent=ok?
+      "جواب مثبت آماده شد! سارا می‌تونه این متن رو کپی کنه و برات بفرسته ❄":
+      "کپی خودکار انجام نشد؛ متن رو دستی انتخاب و کپی کن.";
+  }
+}
+
+$("startBtn").addEventListener("click",begin);
+
+$("laterBtn").addEventListener("click",()=>{
+  $("laterBtn").textContent="هر وقت آماده بودی ♡";
+});
+
+$("yesBtn").addEventListener("click",()=>answer("آره"));
+
+$("noBtn").addEventListener("pointerdown",dodge);
+$("noBtn").addEventListener("touchstart",dodge,{passive:false});
+$("noBtn").addEventListener("click",dodge);
+$("noBtn").addEventListener("pointerenter",dodge);
+$("noBtn").addEventListener("keydown",dodge);
+
+$("copyBtn").addEventListener("click",copyInvite);
+
+$("againBtn").addEventListener("click",()=>{
+  show("intro");
+});
+
+makeSkySnow();
+</script>
+</body>
+</html>
