@@ -1,478 +1,228 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101e38">
+<meta name="theme-color" content="#060b18">
 <title>دعوت زمستونی برای سارا ❄</title>
-
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
-
 :root{
-  --text:#f5fbff;
-  --muted:#d5e8f5;
-  --ice:#b9edff;
-  --line:rgba(220,244,255,.25);
+  --night:#060b18;
+  --text:#f2f8ff;
+  --muted:#b9cbe0;
+  --ice:#a8e3ff;
+  --ice-soft:#dcf3ff;
+  --lilac:#c3b8ff;
+  --warm:#ffd6a5;
+  --warm-deep:#f0a368;
+  --line:rgba(205,232,255,.2);
+  --serif:'Cormorant Garamond',Georgia,serif;
 }
-
 *{box-sizing:border-box}
-
-html,body{
-  margin:0;
-  width:100%;
-  min-height:100%;
-}
-
+html,body{margin:0;width:100%;min-height:100%}
 body{
-  font-family:Vazirmatn,Tahoma,sans-serif;
-  color:var(--text);
-  background:#101e38;
-  -webkit-tap-highlight-color:transparent;
+  font-family:Vazirmatn,Tahoma,sans-serif;color:var(--text);
+  background:var(--night);-webkit-tap-highlight-color:transparent;
+  -webkit-font-smoothing:antialiased;
 }
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 
-button{
-  font:inherit;
-  color:inherit;
-  border:0;
-  cursor:pointer;
-  touch-action:manipulation;
-}
-
+/* ── صحنه ── */
 .stage{
-  min-height:100svh;
-  width:100%;
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  display:grid;
-  place-items:center;
-  padding:15px;
+  min-height:100svh;width:100%;position:relative;isolation:isolate;overflow:hidden;
+  display:grid;place-items:center;padding:15px;
   background:
-    radial-gradient(ellipse at 12% 12%,rgba(107,220,255,.30),transparent 43%),
-    radial-gradient(ellipse at 88% 85%,rgba(160,150,255,.24),transparent 45%),
-    radial-gradient(ellipse at 52% 48%,rgba(70,174,235,.16),transparent 60%),
-    linear-gradient(145deg,#0b1c34 0%,#183f61 48%,#292b59 100%);
+    radial-gradient(ellipse 60% 45% at 12% 8%,rgba(110,180,255,.20),transparent 62%),
+    radial-gradient(ellipse 55% 40% at 92% 22%,rgba(160,140,255,.17),transparent 62%),
+    radial-gradient(ellipse 80% 35% at 50% 102%,rgba(255,180,120,.12),transparent 70%),
+    linear-gradient(180deg,#060b18 0%,#0c1832 42%,#17204a 78%,#231f48 100%);
 }
-
 .aurora{
-  position:absolute;
-  inset:-35%;
-  z-index:-2;
-  pointer-events:none;
-  filter:blur(100px);
-  opacity:.48;
+  position:absolute;inset:-30%;z-index:-3;pointer-events:none;
+  filter:blur(90px);opacity:.55;
   background:
-    radial-gradient(ellipse at 35% 40%,rgba(92,220,255,.38),transparent 45%),
-    radial-gradient(ellipse at 70% 65%,rgba(163,157,255,.31),transparent 45%);
-  animation:aurora 35s ease-in-out infinite alternate;
+    radial-gradient(ellipse 40% 18% at 30% 32%,rgba(95,230,210,.28),transparent 70%),
+    radial-gradient(ellipse 45% 20% at 62% 26%,rgba(120,170,255,.30),transparent 70%),
+    radial-gradient(ellipse 38% 16% at 75% 40%,rgba(185,150,255,.26),transparent 70%);
+  animation:aurora 30s ease-in-out infinite alternate;
 }
-
 .moon{
-  position:absolute;
-  z-index:-2;
-  width:min(85vw,680px);
-  aspect-ratio:1;
-  border-radius:50%;
-  top:-43%;
-  left:-26%;
-  background:radial-gradient(circle at 45% 45%,
-    rgba(235,251,255,.13),
-    rgba(130,218,255,.045) 38%,transparent 68%);
-  border:1px solid rgba(218,246,255,.10);
+  position:absolute;z-index:-2;top:7%;left:9%;
+  width:clamp(64px,13vw,110px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 38% 35%,#fffdf6 0%,#eef2fb 45%,#c9d6ee 100%);
+  box-shadow:0 0 40px 8px rgba(220,235,255,.22),0 0 120px 40px rgba(170,200,255,.10);
 }
-
-.stars{
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  pointer-events:none;
+.moon:before,.moon:after{
+  content:"";position:absolute;border-radius:50%;background:rgba(150,170,205,.25);
 }
-
-.star{
-  position:absolute;
-  color:#e8f8ff;
-  opacity:.48;
-  animation:twinkle 4s ease-in-out infinite;
+.moon:before{width:18%;height:18%;top:30%;left:55%}
+.moon:after{width:11%;height:11%;top:60%;left:32%}
+.hills{
+  position:absolute;left:0;right:0;bottom:0;z-index:-1;
+  width:100%;height:min(30vh,240px);pointer-events:none;
 }
+.stars{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.star{position:absolute;color:#eaf5ff;opacity:.5;font-style:normal;animation:twinkle 4s ease-in-out infinite}
+.star:nth-child(1){top:14%;left:28%;font-size:15px}
+.star:nth-child(2){top:20%;right:11%;font-size:12px;animation-delay:1s}
+.star:nth-child(3){top:38%;left:6%;font-size:11px;animation-delay:1.6s}
+.star:nth-child(4){top:9%;right:32%;font-size:17px;color:#dcd4ff;animation-delay:.6s}
+.star:nth-child(5){top:50%;right:6%;font-size:10px;animation-delay:2s}
 
-.star:nth-child(1){top:12%;left:13%;font-size:17px}
-.star:nth-child(2){top:22%;right:10%;font-size:12px;animation-delay:1s}
-.star:nth-child(3){bottom:13%;left:16%;font-size:14px;animation-delay:1.6s}
-.star:nth-child(4){bottom:21%;right:12%;font-size:18px;animation-delay:.6s}
-.star:nth-child(5){top:48%;left:7%;font-size:10px;animation-delay:2s}
-
-/* برف پس زمینه */
-
-#skySnow{
-  position:absolute;
-  inset:0;
-  z-index:5;
-  overflow:hidden;
-  pointer-events:none;
-}
-
+/* ── برف ── */
+#skySnow{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
 .sky-flake{
-  position:absolute;
-  top:-20px;
-  width:var(--size);
-  height:var(--size);
-  border-radius:50%;
-  background:rgba(255,255,255,.98);
-  box-shadow:
-    0 0 5px rgba(255,255,255,.85),
-    0 0 10px rgba(205,240,255,.48);
-  opacity:0;
-  animation:skyFall linear forwards;
-  will-change:transform,opacity;
+  position:absolute;top:-20px;width:var(--size);height:var(--size);border-radius:50%;
+  background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8),0 0 12px rgba(190,225,255,.45);
+  opacity:0;animation:skyFall linear forwards;will-change:transform,opacity;
 }
-
 @keyframes skyFall{
-  0%{
-    transform:translate3d(0,-20px,0);
-    opacity:0;
-  }
-  12%{opacity:var(--opacity)}
-  85%{opacity:var(--opacity)}
-  100%{
-    transform:translate3d(var(--drift),var(--fall-distance),0);
-    opacity:var(--opacity);
-  }
+  0%{transform:translate3d(0,-20px,0);opacity:0}
+  12%,85%{opacity:var(--opacity)}
+  100%{transform:translate3d(var(--drift),var(--fall-distance),0);opacity:var(--opacity)}
 }
+.sky-flake.settled{animation:none;opacity:.95}
+.sky-flake.melting{animation:meltSkySnow 3s ease forwards}
+@keyframes meltSkySnow{to{transform:translate3d(var(--drift),7px,0) scale(.25);opacity:0;filter:blur(2px)}}
 
-.sky-flake.settled{
-  animation:none;
-  opacity:.95;
-}
-
-.sky-flake.melting{
-  animation:meltSkySnow 3s ease forwards;
-}
-
-@keyframes meltSkySnow{
-  to{
-    transform:translate3d(var(--drift),7px,0) scale(.25);
-    opacity:0;
-    filter:blur(2px);
-  }
-}
-
-/* کارت اصلی */
-
+/* ── کارت ── */
 .card{
-  z-index:1;
-  width:min(100%,470px);
-  max-height:calc(100svh - 28px);
-  overflow:hidden;
-  position:relative;
-  isolation:isolate;
-  border-radius:30px;
-  padding:clamp(22px,5vw,34px);
-  text-align:center;
+  z-index:1;width:min(100%,470px);max-height:calc(100svh - 28px);overflow:hidden;
+  position:relative;isolation:isolate;border-radius:30px;
+  padding:clamp(22px,5vw,34px);text-align:center;
   background:
-    linear-gradient(145deg,
-      rgba(220,247,255,.19),
-      rgba(165,218,245,.105) 48%,
-      rgba(174,172,246,.16));
-  border:1px solid rgba(226,246,255,.38);
+    linear-gradient(165deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.05) 45%,rgba(175,160,255,.09) 100%),
+    rgba(12,22,48,.38);
+  border:1px solid rgba(220,240,255,.22);
   box-shadow:
-    0 25px 75px rgba(0,0,0,.32),
-    0 0 35px rgba(105,208,255,.14),
-    inset 0 1px 0 rgba(255,255,255,.26);
-  backdrop-filter:blur(24px) saturate(150%);
-  -webkit-backdrop-filter:blur(24px) saturate(150%);
+    0 30px 80px rgba(2,6,20,.55),
+    0 0 60px rgba(120,170,255,.10),
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -1px 0 rgba(255,214,165,.08);
+  backdrop-filter:blur(22px) saturate(140%);
+  -webkit-backdrop-filter:blur(22px) saturate(140%);
   animation:appear .9s cubic-bezier(.2,.8,.2,1) both;
 }
-
 .card:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  border-radius:inherit;
-  z-index:0;
-  background:linear-gradient(125deg,
-    rgba(255,255,255,.10),transparent 30%,
-    transparent 72%,rgba(168,222,255,.09));
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 30% at 50% 0%,rgba(255,255,255,.12),transparent 70%),
+    radial-gradient(ellipse 60% 35% at 50% 105%,rgba(255,190,130,.10),transparent 70%);
 }
-
-/* محتوای کارت */
-
 .head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  color:#d5efff;
-  font-size:10px;
-  letter-spacing:1.5px;
-  margin-bottom:clamp(17px,3vh,26px);
-  position:relative;
-  z-index:3;
+  display:flex;align-items:center;justify-content:space-between;
+  color:#c8dcf0;font-size:10px;letter-spacing:1.6px;
+  margin-bottom:clamp(17px,3vh,26px);position:relative;z-index:3;
+  padding-bottom:12px;border-bottom:1px solid var(--line);
 }
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:9px;
-}
-
+.brand{display:flex;align-items:center;gap:9px}
 .seal{
-  width:29px;
-  height:29px;
-  border:1px solid rgba(207,239,255,.48);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:#e0f6ff;
-  font-family:Georgia,serif;
-  font-size:16px;
-  box-shadow:0 0 14px rgba(115,210,255,.10);
+  width:29px;height:29px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(255,214,165,.45);color:var(--warm);
+  font-family:var(--serif);font-size:16px;
+  background:radial-gradient(circle,rgba(255,200,140,.14),transparent 70%);
+  box-shadow:0 0 16px rgba(255,190,130,.15);
 }
-
-.screen{
-  position:relative;
-  z-index:3;
-  animation:fade .55s cubic-bezier(.2,.8,.2,1) both;
-}
-
+.screen{position:relative;z-index:3;animation:fade .55s cubic-bezier(.2,.8,.2,1) both}
 .hidden{display:none!important}
-
 .rose{
-  font-size:43px;
-  line-height:1.4;
-  display:block;
-  margin:0 auto 10px;
-  filter:drop-shadow(0 4px 10px rgba(133,221,255,.28));
+  font-size:43px;line-height:1.4;display:block;margin:0 auto 10px;
+  filter:drop-shadow(0 4px 14px rgba(140,200,255,.35));
   animation:float 4s ease-in-out infinite;
 }
-
 .kicker{
-  font-size:10px;
-  color:#aeeaff;
-  letter-spacing:2px;
-  margin:0 0 10px;
+  font-family:var(--serif);font-style:italic;font-size:14px;
+  color:var(--lilac);letter-spacing:2px;margin:0 0 8px;direction:ltr;
 }
-
-h1{
-  font-size:clamp(29px,8vw,43px);
-  line-height:1.65;
-  margin:0;
-  font-weight:800;
-  letter-spacing:-1px;
+h1{font-size:clamp(29px,8vw,43px);line-height:1.65;margin:0;font-weight:800;letter-spacing:-1px}
+.name,.final-title{
+  background:linear-gradient(100deg,var(--ice-soft) 0%,var(--ice) 40%,var(--lilac) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 16px rgba(130,190,255,.25));
 }
-
-.name{
-  color:#bcecff;
-  text-shadow:0 2px 18px rgba(126,215,255,.28);
-}
-
 .intro{
-  font-size:13px;
-  line-height:2.25;
-  color:var(--muted);
-  max-width:340px;
-  margin:13px auto 24px;
-  font-weight:400;
+  font-size:13px;line-height:2.25;color:var(--muted);
+  max-width:340px;margin:13px auto 24px;
 }
 
-/* دکمه ها */
-
+/* ── دکمه‌ها ── */
 .buttons{
-  display:flex;
-  gap:12px;
-  align-items:center;
-  justify-content:center;
-  flex-wrap:wrap;
-  position:relative;
-  min-height:54px;
+  display:flex;gap:12px;align-items:center;justify-content:center;
+  flex-wrap:wrap;position:relative;min-height:54px;
 }
-
 .glass-btn{
-  min-width:122px;
-  padding:13px 20px;
-  border-radius:16px;
-  border:1px solid rgba(211,239,255,.30);
-  background:linear-gradient(145deg,
-    rgba(224,246,255,.15),
-    rgba(143,190,224,.075));
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.16),
-    0 8px 22px rgba(0,0,0,.15);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  transition:transform .28s ease,background .28s,border-color .28s;
-  user-select:none;
-  font-size:13px;
-  font-weight:600;
-  position:relative;
-  overflow:hidden;
+  min-width:122px;padding:13px 20px;border-radius:16px;
+  border:1px solid rgba(210,235,255,.24);
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 22px rgba(0,0,0,.22);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:transform .28s ease,background .28s,border-color .28s,box-shadow .28s;
+  user-select:none;font-size:13px;font-weight:600;position:relative;overflow:hidden;
+  color:var(--ice-soft);
 }
-
-.glass-btn:hover{
-  border-color:rgba(205,239,255,.58);
-  background:rgba(220,243,255,.22);
-}
-
+.glass-btn:hover{border-color:rgba(200,230,255,.5);background:rgba(255,255,255,.14)}
 .glass-btn:active{transform:scale(.96)}
-
 .glass-btn.primary{
-  background:linear-gradient(135deg,
-    rgba(120,215,255,.34),
-    rgba(139,160,235,.23));
-  border-color:rgba(190,232,255,.50);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.25),
-    0 8px 25px rgba(84,180,225,.17);
+  color:#2b1709;border-color:rgba(255,225,185,.7);
+  background:linear-gradient(135deg,#ffe2bb 0%,var(--warm) 45%,var(--warm-deep) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 28px rgba(240,160,100,.28),0 0 0 4px rgba(255,200,140,.06);
 }
-
 .glass-btn.primary:hover{
-  background:linear-gradient(135deg,
-    rgba(151,229,255,.44),
-    rgba(157,181,245,.30));
+  background:linear-gradient(135deg,#fff0d6 0%,#ffdcb0 45%,#f5ad74 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 34px rgba(240,160,100,.38),0 0 0 5px rgba(255,200,140,.09);
 }
-
-.foot{
-  font-size:10px;
-  color:rgba(210,234,248,.72);
-  margin-top:23px;
-  letter-spacing:.2px;
+.glass-btn.primary:after{
+  content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-20deg);animation:shine 4.5s ease-in-out infinite;
 }
+.foot{font-size:10px;color:rgba(190,210,232,.7);margin-top:23px}
 
-/* سوال ها */
-
+/* ── سؤال‌ها ── */
 .progress-line{
-  height:5px;
-  background:rgba(255,255,255,.12);
-  border-radius:20px;
-  overflow:hidden;
-  margin-bottom:18px;
+  height:5px;background:rgba(255,255,255,.08);border-radius:20px;
+  overflow:hidden;margin-bottom:18px;box-shadow:inset 0 1px 2px rgba(0,0,0,.3);
 }
-
 .progress{
-  height:100%;
-  width:0;
-  border-radius:20px;
-  background:linear-gradient(90deg,#7bd9ff,#d6f7ff);
-  box-shadow:0 0 9px rgba(151,224,255,.48);
-  transition:width .5s ease;
+  height:100%;width:0;border-radius:20px;
+  background:linear-gradient(90deg,var(--ice),var(--lilac),var(--warm));
+  box-shadow:0 0 12px rgba(170,200,255,.5);transition:width .5s ease;
 }
-
-.count{
-  font-size:11px;
-  color:#bceaff;
-  margin-bottom:12px;
-  letter-spacing:.4px;
-}
-
+.count{font-size:11px;color:var(--ice);margin-bottom:12px;letter-spacing:.4px}
 .q-heart{
-  font-size:31px;
-  color:#c8efff;
-  margin-bottom:4px;
-  display:block;
+  font-size:30px;color:var(--warm);margin-bottom:4px;display:block;
+  text-shadow:0 0 18px rgba(255,190,130,.45);
 }
-
 .question{
-  font-size:clamp(19px,5.3vw,25px);
-  font-weight:650;
-  line-height:2;
-  min-height:105px;
-  display:grid;
-  place-items:center;
-  margin:0 auto 15px;
-  max-width:360px;
-  color:#f1faff;
+  font-size:clamp(19px,5.3vw,25px);font-weight:600;line-height:2;min-height:105px;
+  display:grid;place-items:center;margin:0 auto 15px;max-width:360px;color:var(--text);
 }
-
-.answer-hint{
-  font-size:10px;
-  color:rgba(199,231,247,.76);
-  margin-top:15px;
-  min-height:19px;
-}
-
+.answer-hint{font-size:10px;color:rgba(185,205,228,.75);margin-top:15px;min-height:19px}
 #noBtn{position:relative}
-
 #toast{
-  font-size:10px;
-  color:#e1f5ff;
-  position:absolute;
-  bottom:13px;
-  left:50%;
-  transform:translateX(-50%);
-  opacity:0;
-  pointer-events:none;
-  white-space:nowrap;
+  font-size:10px;color:var(--warm);position:absolute;bottom:13px;left:50%;
+  transform:translateX(-50%);opacity:0;pointer-events:none;white-space:nowrap;
   transition:opacity .25s ease;
 }
-
 #toast.show{opacity:1}
 
-/* صفحه نهایی */
+/* ── صفحه نهایی ── */
+.final-title{font-size:clamp(26px,7vw,37px);line-height:1.7;margin:0;font-weight:800}
+.final-copy{font-size:13px;color:var(--muted);line-height:2.3;margin:14px auto 21px;max-width:340px}
+.copy-status{min-height:20px;font-size:11px;color:var(--warm);margin-top:13px}
 
-.final-title{
-  font-size:clamp(26px,7vw,37px);
-  line-height:1.7;
-  margin:0;
-  font-weight:800;
-}
+/* ── افکت‌ها ── */
+.confetti{position:fixed;z-index:10;top:-20px;pointer-events:none;animation:fall linear forwards}
+@keyframes appear{from{opacity:0;transform:translateY(25px) scale(.97);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.85)}50%{opacity:.8;transform:scale(1.15)}}
+@keyframes aurora{from{transform:translate(-3%,-2%) rotate(-6deg)}to{transform:translate(4%,3%) rotate(8deg) scale(1.08)}}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(360deg);opacity:0}}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
 
-.final-copy{
-  font-size:13px;
-  color:#d9edfb;
-  line-height:2.3;
-  margin:14px auto 21px;
-  max-width:340px;
-}
-
-.copy-status{
-  min-height:20px;
-  font-size:11px;
-  color:#d7f3ff;
-  margin-top:13px;
-}
-
-/* افکت ها */
-
-.confetti{
-  position:fixed;
-  z-index:10;
-  top:-20px;
-  pointer-events:none;
-  animation:fall linear forwards;
-}
-
-@keyframes appear{
-  from{opacity:0;transform:translateY(25px) scale(.97);filter:blur(3px)}
-  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
-}
-
-@keyframes fade{
-  from{opacity:0;transform:translateY(10px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-@keyframes float{
-  0%,100%{transform:translateY(0) rotate(-3deg)}
-  50%{transform:translateY(-7px) rotate(3deg)}
-}
-
-@keyframes twinkle{
-  0%,100%{opacity:.25;transform:scale(.85)}
-  50%{opacity:.7;transform:scale(1.15)}
-}
-
-@keyframes aurora{
-  from{transform:translate(-3%,-2%) rotate(-8deg) scale(1)}
-  to{transform:translate(4%,3%) rotate(10deg) scale(1.08)}
-}
-
-@keyframes fall{
-  to{transform:translate3d(var(--dx),110vh,0) rotate(360deg);opacity:0}
-}
-
-/* موبایل */
-
+/* ── موبایل ── */
 @media(max-height:700px){
   .card{padding:17px 20px}
   .head{margin-bottom:12px}
@@ -482,40 +232,23 @@ h1{
   .question{min-height:82px;margin-bottom:8px}
   .final-copy{margin:8px auto 13px}
 }
-
 @media(max-width:370px){
   .card{padding:19px 16px;border-radius:26px}
   .glass-btn{min-width:112px;padding:12px 14px}
   .question{font-size:19px}
   .head{font-size:9px}
 }
-
 @media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    transition-duration:.01ms!important;
-  }
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
-/* امضای ظریف برند veloura */
 .veloura-signature{
-  position:absolute;
-  left:50%;
-  bottom:max(9px, env(safe-area-inset-bottom));
-  transform:translateX(-50%);
-  z-index:6;
-  color:rgba(220,242,255,.52);
-  font-family:Georgia,serif;
-  font-size:9px;
-  font-weight:400;
-  letter-spacing:2.2px;
-  line-height:1;
-  user-select:none;
-  pointer-events:none;
-  text-transform:lowercase;
+  position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));
+  transform:translateX(-50%);z-index:6;
+  color:rgba(40,60,100,.55);font-family:var(--serif);font-style:italic;
+  font-size:12px;letter-spacing:2.5px;line-height:1;
+  user-select:none;pointer-events:none;text-transform:lowercase;
 }
-
 </style>
 </head>
 
@@ -528,9 +261,23 @@ h1{
     <i class="star">✧</i>
     <i class="star">·</i>
     <i class="star">✧</i>
-    <i class="star">·</i>
     <i class="star">✦</i>
+    <i class="star">·</i>
   </div>
+
+  <svg class="hills" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="h1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2a3470"/><stop offset="1" stop-color="#151b3d"/>
+      </linearGradient>
+      <linearGradient id="h2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e9f3ff"/><stop offset="1" stop-color="#b9cbe8"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 120 C180 60 320 110 480 80 C660 45 800 115 980 85 C1150 55 1300 100 1440 70 L1440 240 L0 240Z" fill="url(#h1)" opacity=".85"/>
+    <path d="M0 175 C220 130 420 190 640 160 C860 130 1060 185 1260 155 C1350 142 1400 150 1440 145 L1440 240 L0 240Z" fill="url(#h2)" opacity=".92"/>
+    <path d="M0 210 C260 185 520 222 760 200 C1000 180 1240 215 1440 195 L1440 240 L0 240Z" fill="#f6faff"/>
+  </svg>
 
   <div id="skySnow" aria-hidden="true"></div>
 
@@ -545,7 +292,7 @@ h1{
 
     <div id="intro" class="screen">
       <span class="rose">❄️</span>
-      <p class="kicker">A FROZEN LITTLE INVITATION</p>
+      <p class="kicker">a frozen little invitation</p>
 
       <h1>سارا جان،<br><span class="name">یه قرار برفی؟</span></h1>
 
@@ -564,9 +311,7 @@ h1{
     </div>
 
     <div id="quiz" class="screen hidden">
-      <div class="progress-line">
-        <div class="progress" id="progress"></div>
-      </div>
+      <div class="progress-line"><div class="progress" id="progress"></div></div>
 
       <div class="count" id="count">سؤال ۱ از ۱۵</div>
       <span class="q-heart">♡</span>
@@ -583,7 +328,7 @@ h1{
 
     <div id="final" class="screen hidden">
       <span class="rose">💌</span>
-      <p class="kicker">THE LITTLE INVITATION</p>
+      <p class="kicker">the little invitation</p>
 
       <h2 class="final-title">سارا، یه عصر برفی با من؟</h2>
 
@@ -631,82 +376,52 @@ let dodgeCount=0;
 const $=id=>document.getElementById(id);
 
 function show(id){
-  ["intro","quiz","final"].forEach(s=>{
-    $(s).classList.toggle("hidden",s!==id);
-  });
+  ["intro","quiz","final"].forEach(s=>{$(s).classList.toggle("hidden",s!==id)});
 }
 
 function begin(){
-  index=0;
-  answers=[];
-  show("quiz");
-  render();
+  index=0;answers=[];
+  show("quiz");render();
 }
 
 function render(){
   $("question").textContent=questions[index];
-  $("count").textContent=`سؤال ${index+1} از ۱۵`;
+  $("count").textContent=`سؤال ${(index+1).toLocaleString("fa-IR")} از ۱۵`;
   $("progress").style.width=`${index/15*100}%`;
-
-  $("yesBtn").textContent=index===14?
-    "آره، با کمال میل ♡":"آره ♡";
-
+  $("yesBtn").textContent=index===14?"آره، با کمال میل ♡":"آره ♡";
   $("noBtn").textContent=index===14?"نه، ممنون":"نه";
-
   $("yesBtn").style.order=(index%2===0)?0:1;
   $("noBtn").style.order=(index%2===0)?1:0;
-
   $("noBtn").style.transform="translate(0,0)";
   $("noBtn").style.position="relative";
 }
 
 function answer(value){
   answers.push(value);
-  index++;
-  dodgeCount=0;
-
+  index++;dodgeCount=0;
   if(index>=questions.length){
     $("progress").style.width="100%";
-    show("final");
-    celebrate();
-  }else{
-    render();
-  }
+    show("final");celebrate();
+  }else{render()}
 }
 
 function dodge(ev){
-  if(ev){
-    ev.preventDefault();
-    ev.stopPropagation();
-  }
-
+  if(ev){ev.preventDefault();ev.stopPropagation()}
   dodgeCount++;
-
   const b=$("noBtn");
-  const wrap=$("answerButtons");
-  const w=wrap.getBoundingClientRect();
+  const w=$("answerButtons").getBoundingClientRect();
   const r=b.getBoundingClientRect();
-
   const maxX=Math.max(35,Math.min(105,(w.width-r.width)/2+48));
   const dx=(Math.random()>.5?1:-1)*(35+Math.random()*maxX);
   const dy=(Math.random()-.5)*54;
-
   b.style.transform=`translate(${dx}px,${dy}px) rotate(${Math.random()>.5?8:-8}deg)`;
-
-  $("toast").textContent=dodgeCount%2?
-    "نههه! دکمه یخی فرار کرد! ❄":
-    "این دکمه از سرما لیزه! 🙈";
-
+  $("toast").textContent=dodgeCount%2?"نههه! دکمه یخی فرار کرد! ❄":"این دکمه از سرما لیزه! 🙈";
   $("toast").classList.add("show");
-
   clearTimeout(dodge.timer);
-  dodge.timer=setTimeout(()=>{
-    $("toast").classList.remove("show");
-  },1100);
+  dodge.timer=setTimeout(()=>$("toast").classList.remove("show"),1100);
 }
 
-/* برف پس‌زمینه؛ همان دانه‌ها روی لبه‌ی کارت می‌نشینند */
-
+/* برف پس‌زمینه؛ دانه‌ها روی لبه‌ی کارت می‌نشینند */
 function makeSkySnow(){
   const layer=$("skySnow");
   const stage=document.querySelector(".stage");
@@ -716,7 +431,6 @@ function makeSkySnow(){
   function create(){
     const stageRect=stage.getBoundingClientRect();
     const cardRect=card.getBoundingClientRect();
-
     const flake=document.createElement("span");
     flake.className="sky-flake";
 
@@ -728,11 +442,9 @@ function makeSkySnow(){
 
     const cardLeft=cardRect.left-stageRect.left;
     const cardRight=cardRect.right-stageRect.left;
-    const hitsCard=x>=cardLeft+3 && x<=cardRight-3;
+    const hitsCard=x>=cardLeft+3&&x<=cardRight-3;
     const landingY=cardRect.top-stageRect.top+Math.random()*5;
-    const fallDistance=hitsCard
-      ? landingY+20
-      : stageRect.height+35;
+    const fallDistance=hitsCard?landingY+20:stageRect.height+35;
 
     flake.style.left=x+"px";
     flake.style.setProperty("--size",size+"px");
@@ -740,53 +452,43 @@ function makeSkySnow(){
     flake.style.setProperty("--drift",drift+"px");
     flake.style.setProperty("--fall-distance",fallDistance+"px");
     flake.style.animationDuration=duration+"s";
-
     layer.appendChild(flake);
 
     setTimeout(()=>{
-      if(!flake.isConnected) return;
-
+      if(!flake.isConnected)return;
       if(hitsCard){
         flake.style.animation="none";
         flake.style.top=landingY+"px";
         flake.style.transform=`translateX(${drift}px)`;
         flake.classList.add("settled");
-
         setTimeout(()=>{
-          if(!flake.isConnected) return;
+          if(!flake.isConnected)return;
           flake.classList.add("melting");
           setTimeout(()=>flake.remove(),3100);
         },7000+Math.random()*5000);
-      }else{
-        flake.remove();
-      }
+      }else{flake.remove()}
     },duration*1000);
 
-    while(layer.children.length>maxFlakes){
-      layer.firstElementChild.remove();
-    }
+    while(layer.children.length>maxFlakes){layer.firstElementChild.remove()}
   }
 
-  for(let i=0;i<35;i++){
-    setTimeout(create,i*150);
-  }
-
+  for(let i=0;i<35;i++){setTimeout(create,i*150)}
   setInterval(create,260);
 }
 
 function celebrate(){
-  const symbols=["❄","❅","✧","·"];
-
-  for(let i=0;i<32;i++){
+  const symbols=["❄","❅","✧","♡"];
+  const colors=["#dcf3ff","#c3b8ff","#ffd6a5","#ffffff"];
+  for(let i=0;i<36;i++){
     const e=document.createElement("span");
     e.className="confetti";
     e.textContent=symbols[Math.floor(Math.random()*symbols.length)];
     e.style.left=Math.random()*100+"vw";
-    e.style.color=["#c8efff","#dceeff","#ffffff"][i%3];
+    e.style.color=colors[i%colors.length];
+    e.style.textShadow="0 0 10px rgba(200,220,255,.5)";
     e.style.fontSize=12+Math.random()*17+"px";
     e.style.setProperty("--dx",Math.random()*150-75+"px");
     e.style.animationDuration=3+Math.random()*3+"s";
-
     document.body.appendChild(e);
     setTimeout(()=>e.remove(),6500);
   }
@@ -797,48 +499,31 @@ async function copyInvite(){
     "قبوله! با کمال میل میام کافه ☕❄\n"+
     "دلم می‌خواد یه عصر برفی کنار هم بشینیم، یه نوشیدنی گرم بخوریم و کلی حرف بزنیم. پس قرارمون؛ فقط روز و ساعتش رو با هم هماهنگ کنیم. ♡\n"+
     "— سارا";
-
   const status=$("copyStatus");
-
+  const okText="جواب مثبت آماده شد! سارا می‌تونه این متن رو کپی کنه و برات بفرسته ❄";
   try{
     await navigator.clipboard.writeText(message);
-    status.textContent="جواب مثبت آماده شد! سارا می‌تونه این متن رو کپی کنه و برات بفرسته ❄";
+    status.textContent=okText;
   }catch(e){
     const area=document.createElement("textarea");
-    area.value=message;
-    area.style.position="fixed";
-    area.style.opacity="0";
-    document.body.appendChild(area);
-    area.select();
-
+    area.value=message;area.style.position="fixed";area.style.opacity="0";
+    document.body.appendChild(area);area.select();
     const ok=document.execCommand("copy");
     area.remove();
-
-    status.textContent=ok?
-      "جواب مثبت آماده شد! سارا می‌تونه این متن رو کپی کنه و برات بفرسته ❄":
-      "کپی خودکار انجام نشد؛ متن رو دستی انتخاب و کپی کن.";
+    status.textContent=ok?okText:"کپی خودکار انجام نشد؛ متن رو دستی انتخاب و کپی کن.";
   }
 }
 
 $("startBtn").addEventListener("click",begin);
-
-$("laterBtn").addEventListener("click",()=>{
-  $("laterBtn").textContent="هر وقت آماده بودی ♡";
-});
-
+$("laterBtn").addEventListener("click",()=>{$("laterBtn").textContent="هر وقت آماده بودی ♡"});
 $("yesBtn").addEventListener("click",()=>answer("آره"));
-
 $("noBtn").addEventListener("pointerdown",dodge);
 $("noBtn").addEventListener("touchstart",dodge,{passive:false});
 $("noBtn").addEventListener("click",dodge);
 $("noBtn").addEventListener("pointerenter",dodge);
 $("noBtn").addEventListener("keydown",dodge);
-
 $("copyBtn").addEventListener("click",copyInvite);
-
-$("againBtn").addEventListener("click",()=>{
-  show("intro");
-});
+$("againBtn").addEventListener("click",()=>show("intro"));
 
 makeSkySnow();
 </script>
